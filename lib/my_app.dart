@@ -12,7 +12,6 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: ThemeData(useMaterial3: false,scaffoldBackgroundColor: AppColors.darkBlue),
       routerConfig: AppRouter.instance.config(),
-        scaffoldMessengerKey :scaffoldMessengerKey
       
     );
   }

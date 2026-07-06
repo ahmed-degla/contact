@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../core/app_colors/app_colors.dart';
 
@@ -34,6 +35,7 @@ class AppTextField extends StatelessWidget {
     this.disabledBorderColor = AppColors.lightBlue,
     this.fillColor,
     this.filled = false,
+    this.inputFormatters,
   });
 
   final TextEditingController? controller;
@@ -71,6 +73,7 @@ class AppTextField extends StatelessWidget {
 
   final Color? fillColor;
   final bool filled;
+  final List<TextInputFormatter>? inputFormatters;
 
   OutlineInputBorder _border(Color color) {
     return OutlineInputBorder(
@@ -96,11 +99,18 @@ class AppTextField extends StatelessWidget {
       minLines: minLines,
       cursorColor: AppColors.gold,
       keyboardAppearance: .dark,
+
+      inputFormatters: inputFormatters,
+      onTapOutside: (v) {
+        FocusManager.instance.primaryFocus?.unfocus();
+      },
+
       style: TextStyle(
         color: AppColors.lightBlue,
         fontSize: 16,
         fontWeight: .w500,
       ),
+
       decoration: InputDecoration(
         hintText: hintText,
         hintStyle: TextStyle(

@@ -100,7 +100,7 @@ class _AddContactHeader extends StatelessWidget {
               Text(
                 cubit.phoneController.text.isEmpty
                     ? '+20000000000'
-                    : cubit.phoneController.text,
+                    : '+2${cubit.phoneController.text}',
                 style: TextStyle(
                   color: AppColors.gold,
                   fontSize: 16,

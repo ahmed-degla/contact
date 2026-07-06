@@ -7,8 +7,7 @@ class HomeInit extends HomeStates {
 
   HomeInit({required this.contacts});
 }
-class HomeAddingContact extends HomeStates {
-  
-}
+
+class HomeAddingContact extends HomeStates {}
 
 class HomeLoading extends HomeStates {}

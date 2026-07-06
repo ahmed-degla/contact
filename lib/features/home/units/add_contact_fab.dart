@@ -1,4 +1,5 @@
 part of '../view.dart';
+
 class _AddContactFAB extends StatelessWidget {
   const _AddContactFAB({super.key});
 
@@ -9,10 +10,8 @@ class _AddContactFAB extends StatelessWidget {
       backgroundColor: AppColors.gold,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       onPressed: () async {
+        cubit.clearForm();
         await AppSheet.show(
-          onClosed: () {
-            cubit.clearForm();
-          },
           builder: (context) {
             return _AddContactDialog(cubit: cubit);
           },

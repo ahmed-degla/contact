@@ -21,7 +21,7 @@ class HomeCubit extends Cubit<HomeStates> {
   bool imageIsSelecting = false;
 
   void onChanged(String _) {
-    _emit(HomeAddingContact());
+    _emit(HomeInit(contacts: _contacts));
   }
 
 
@@ -35,6 +35,7 @@ class HomeCubit extends Cubit<HomeStates> {
   bool addContact() {
     _emit(HomeLoading());
     formKey.currentState?.save();
+
     if (!formKey.currentState!.validate() || image == null) {
       imageIsSelecting = image == null;
       _emit(HomeInit(contacts: _contacts));
@@ -61,10 +62,12 @@ class HomeCubit extends Cubit<HomeStates> {
     _contacts.removeLast();
     _emit(HomeInit(contacts: _contacts));
   }
+
   void deleteContact(int id) {
     _contacts.removeWhere((contact) => contact.id == id);
     _emit(HomeInit(contacts: _contacts));
   }
+
   void clearForm() {
     nameController.clear();
     emailController.clear();
@@ -74,6 +77,7 @@ class HomeCubit extends Cubit<HomeStates> {
     formKey.currentState?.reset();
     _emit(HomeInit(contacts: _contacts));
   }
+
   bool get isStateLoading {
     return state is HomeLoading;
   }

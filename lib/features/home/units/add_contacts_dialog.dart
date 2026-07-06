@@ -9,8 +9,7 @@ class _AddContactDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider.value(
       value: cubit,
-      child: BlocBuilder(
-        bloc: cubit,
+      child: BlocBuilder<HomeCubit, HomeStates>(
         builder: (context, state) {
           return SafeArea(
             top: false,
@@ -50,6 +49,10 @@ class _AddContactDialog extends StatelessWidget {
                         hintText: 'Enter User Phone',
                         onChanged: cubit.onChanged,
                         validator: AppValidators.validatePhone,
+                        inputFormatters: [
+                          FilteringTextInputFormatter.digitsOnly,
+                        ],
+                        keyboardType: TextInputType.number,
                       ),
                       _AddContactDialogButton(),
                     ],

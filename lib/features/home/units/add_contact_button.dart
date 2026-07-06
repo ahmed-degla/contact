@@ -17,7 +17,6 @@ class _AddContactDialogButton extends StatelessWidget {
         final result = cubit.addContact();
         if (result) {
           FocusManager.instance.primaryFocus?.unfocus();
-          cubit.clearForm();
           context.pop();
         }
       },
